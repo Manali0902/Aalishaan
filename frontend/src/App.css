@@ -1,0 +1,36 @@
+.App {
+  text-align: center;
+  overflow-x: hidden;
+}
+.text {
+  /* background: -webkit-radial-gradient(#ac7d45, #f7c66c); */
+  background: radial-gradient(circle,#ac7d45, #f7c66c, #ac7d45);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+/* .btn {
+  background: radial-gradient(circle,#ac7d45, #f7c66c, #ac7d45);
+  border: 0;
+  border-radius: 1em;
+  padding: 1em;
+  font-family: 'Times New Roman', Times, serif;
+} */
+
+.btn {
+  background: radial-gradient(circle, #ac7d45, #f7c66c, #ac7d45);
+  border: 0;
+  border-radius: 1em;
+  padding: 1em 1.5em;
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: bold;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Pop-up Effect on Hover */
+.btn:hover {
+  transform: scale(1.1); /* Slightly enlarges the button */
+  box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.3); /* Adds depth */
+}
