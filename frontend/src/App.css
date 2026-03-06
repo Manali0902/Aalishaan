@@ -1,36 +1,374 @@
-.App {
+/* ================================
+   Hero Section
+================================ */
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
   text-align: center;
-  overflow-x: hidden;
-}
-.text {
-  /* background: -webkit-radial-gradient(#ac7d45, #f7c66c); */
-  background: radial-gradient(circle,#ac7d45, #f7c66c, #ac7d45);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  font-family: 'Times New Roman', Times, serif;
 }
 
-/* .btn {
-  background: radial-gradient(circle,#ac7d45, #f7c66c, #ac7d45);
-  border: 0;
-  border-radius: 1em;
-  padding: 1em;
-  font-family: 'Times New Roman', Times, serif;
-} */
+.hero-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background-color: var(--bg-dark);
+}
 
-.btn {
-  background: radial-gradient(circle, #ac7d45, #f7c66c, #ac7d45);
-  border: 0;
-  border-radius: 1em;
-  padding: 1em 1.5em;
-  font-family: 'Times New Roman', Times, serif;
-  font-weight: bold;
+.hero-background::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.1;
+  /* Subdued background image */
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 2rem;
+}
+
+.logo-container {
+  margin-bottom: 2rem;
+  animation: float 6s ease-in-out infinite;
+}
+
+.hero-logo-tree {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 30px rgba(195, 154, 92, 0.4);
+  border: 4px solid rgba(195, 154, 92, 0.8);
+}
+
+.hero-title {
+  font-size: 4.5rem;
+  margin-bottom: 1rem;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  max-width: 700px;
+  margin: 0 auto 3rem auto;
+  line-height: 1.8;
+  color: #cbd5e1;
+}
+
+/* ================================
+   About Section
+================================ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.about-text .section-title {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.about-text .section-subtitle {
+  font-size: 1.5rem;
+  color: var(--primary);
+  margin-bottom: 2rem;
+  font-weight: 400;
+  font-family: var(--font-heading);
+}
+
+.about-text p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+  color: #94a3b8;
+}
+
+.about-text strong {
+  color: #e2e8f0;
+}
+
+.about-logo-text {
+  width: 250px;
+  margin-top: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.record-badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: var(--gradient-gold);
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  animation: pulseGold 2s infinite;
+}
+
+.badge-text {
+  color: var(--bg-dark);
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+/* ================================
+   Services Section
+================================ */
+.services-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.services-header .section-title {
+  font-size: 3rem;
+}
+
+.services-subtitle {
+  font-size: 1.2rem;
+  color: #94a3b8;
+  margin-top: 1rem;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.service-card {
+  padding: 2.5rem 2rem;
+  text-align: center;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* Pop-up Effect on Hover */
-.btn:hover {
-  transform: scale(1.1); /* Slightly enlarges the button */
-  box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.3); /* Adds depth */
+.service-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(195, 154, 92, 0.1);
+  border-color: rgba(195, 154, 92, 0.5);
+}
+
+.service-icon {
+  font-size: 3rem;
+  margin-bottom: 1.5rem;
+  display: inline-block;
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* Use emoji directly, shadow could mimic gold */
+  text-shadow: 0 0 20px rgba(195, 154, 92, 0.5);
+}
+
+.service-title {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: #e2e8f0;
+}
+
+.service-desc {
+  color: #94a3b8;
+  line-height: 1.6;
+}
+
+/* ================================
+   Weddings Section
+================================ */
+.weddings-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.weddings-header .section-title {
+  font-size: 3.5rem;
+}
+
+.weddings-subtitle {
+  font-size: 1.2rem;
+  color: #94a3b8;
+  margin-top: 1rem;
+}
+
+.weddings-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 3rem;
+}
+
+.wedding-card {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  position: relative;
+  aspect-ratio: 4/3;
+}
+
+.wedding-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.wedding-card:hover .wedding-img {
+  transform: scale(1.05);
+}
+
+.wedding-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 3rem 2rem 2rem 2rem;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.95), transparent);
+  z-index: 2;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+
+.wedding-card:hover .wedding-info {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.wedding-info h3 {
+  font-size: 2rem;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.wedding-info p {
+  color: #e2e8f0;
+  font-size: 1.1rem;
+}
+
+/* ================================
+   Instagram Feeds Section
+================================ */
+.instagram-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.instagram-header .section-title {
+  font-size: 3rem;
+}
+
+.instagram-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.reel-card {
+  padding: 10px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #1e293b;
+}
+
+.instagram-cta {
+  text-align: center;
+  margin-top: 4rem;
+}
+
+/* ================================
+   Footer Section
+================================ */
+.footer-section {
+  background-color: #0c111c;
+  padding-top: 5rem;
+  border-top: 1px solid rgba(195, 154, 92, 0.2);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+.footer-brand h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.footer-slogan {
+  color: #94a3b8;
+  font-size: 1.1rem;
+}
+
+.footer-links h3,
+.footer-socials h3 {
+  color: #e2e8f0;
+  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
+}
+
+.footer-links ul {
+  list-style: none;
+}
+
+.footer-links li {
+  margin-bottom: 0.8rem;
+}
+
+.footer-links a,
+.footer-socials a {
+  color: #94a3b8;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  display: inline-block;
+  margin-right: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.footer-links a:hover,
+.footer-socials a:hover {
+  color: var(--primary);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding: 2rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  background-color: #080c14;
+  color: #64748b;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero-title {
+    font-size: 3rem;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-video-container {
+    margin-top: 2rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .weddings-gallery {
+    grid-template-columns: 1fr;
+  }
 }
