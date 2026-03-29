@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+/* ── THEME TOKENS ── */
+@theme inline {
+  /* Gold Metallic Palette */
+  --color-gold-50: #fdf8ec;
+  --color-gold-100: #f9ecc8;
+  --color-gold-200: #f0d48a;
+  --color-gold-300: #e4b94d;
+  --color-gold-400: #d4a030;
+  --color-gold-500: #c8922a;
+  --color-gold-600: #b87a1f;
+  --color-gold-700: #9a5f1a;
+  --color-gold-800: #7d4a18;
+  --color-gold-900: #5c3614;
+
+  /* Warm Pastel Tones */
+  --color-cream: #faf6f0;
+  --color-cream-warm: #f5ede0;
+  --color-champagne: #efe1cc;
+  --color-linen: #f7f0e8;
+  --color-pearl: #faf8f5;
+  --color-rose-mist: #f0dcd5;
+  --color-soft-peach: #f8ece5;
+
+  /* Dark Tones */
+  --color-dark-900: #0a0a0a;
+  --color-dark-800: #121212;
+  --color-dark-700: #1a1a1a;
+  --color-dark-600: #242424;
+  --color-dark-500: #2e2e2e;
+  --color-dark-400: #3a3a3a;
+
+  /* Text */
+  --color-text-light: #faf6f0;
+  --color-text-muted: #b8a99a;
+  --color-text-dark: #2a2118;
+  --color-text-body: #5a4f44;
+
+  /* Fonts */
+  --font-heading: "Cormorant Garamond", "Georgia", serif;
+  --font-body: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Easing */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── BASE STYLES ── */
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 300;
+  color: var(--color-text-body);
+  background: var(--color-cream);
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(212, 160, 48, 0.3);
+  color: var(--color-text-dark);
+}
+
+/* ── KEYFRAMES ── */
+@keyframes infiniteScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ── GOLD GRADIENT TEXT ── */
+.gold-gradient-text {
+  background: linear-gradient(135deg, #e4b94d 0%, #f0d48a 30%, #d4a030 60%, #f5e4b0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── METALLIC SHIMMER ── */
+@keyframes metallicShimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.metallic-line {
+  display: block;
+  width: 60px;
+  height: 2px;
+  margin: 14px auto 0;
+  border-radius: 2px;
+  background: linear-gradient(135deg, #b87a1f, #e4b94d, #f0d48a, #c8922a, #b87a1f);
+  background-size: 200% auto;
+  animation: metallicShimmer 3s linear infinite;
+}
+
+.metallic-line-left {
+  margin-left: 0;
+}
+
+/* ── HERO ZOOM ── */
+@keyframes heroZoom {
+  from { transform: scale(1.05); }
+  to { transform: scale(1.15); }
+}
+
+/* ── SCROLL LINE ── */
+@keyframes scrollLineAnim {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.5); }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+
+/* ── FADE IN UP ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s var(--ease-out) both;
+}
+
+.animate-fade-in-up-delay-1 { animation-delay: 0.2s; }
+.animate-fade-in-up-delay-2 { animation-delay: 0.4s; }
+.animate-fade-in-up-delay-3 { animation-delay: 0.6s; }
+.animate-fade-in-up-delay-4 { animation-delay: 0.8s; }
+.animate-fade-in-up-delay-5 { animation-delay: 1s; }
+.animate-fade-in-up-delay-6 { animation-delay: 1.2s; }
+
+/* ── SELECT DROPDOWN ── */
+.select-gold {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23b8a99a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 42px;
+}
+
+.select-gold option {
+  background: #1a1a1a;
+  color: #faf6f0;
+}
+
+/* ── REDUCED MOTION ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── FOCUS STYLES ── */
+:focus-visible {
+  outline: 2px solid var(--color-gold-400);
+  outline-offset: 2px;
+}
